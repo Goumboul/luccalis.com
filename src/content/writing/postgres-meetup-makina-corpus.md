@@ -1,7 +1,7 @@
 ---
 title: "Restoring 55 TB: notes from the Toulouse Postgres meetup"
 description: "The TLSPUG meetup at Makina Corpus, where we went through the matrix.org outage post-mortem."
-date: 2026-12-07
+date: 2026-12-01
 kind: note
 tags: [postgres, backup, events, toulouse]
 ---

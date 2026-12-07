@@ -1,7 +1,7 @@
 ---
 title: I interviewed Lætitia Avrot
 description: A short note about my interview with Lætitia Avrot, PostgreSQL contributor and founder of Postgres Women, for databasestory.
-date: 2026-12-07
+date: 2026-11-17
 kind: note
 tags: [postgresql, interview, databasestory]
 ---
