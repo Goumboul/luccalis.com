@@ -1,0 +1,64 @@
+---
+title: "A bug that slept for 4 months: the Microsoft 365 outage"
+description: "My notes on the November 2026 Microsoft 365 outage: a lock contention bug from July, a Teams failover, and servers that kept falling when they came back."
+date: 2026-12-11
+kind: note
+tags: [postmortem, outage, postgres]
+---
+
+import Figure from '../../components/Figure.astro';
+import timeline from './images/m365-timeline.svg';
+import threeCauses from './images/m365-three-causes.svg';
+import domino from './images/m365-domino.svg';
+
+On November 12, Outlook went down for almost a full day, all over the world. The cause? A bug that had been sitting in Microsoft's servers since July.
+
+This is the first post of a series where I read post-mortems and explain them simply. It's not a database outage, but almost everything that went wrong here also exists in Postgres.
+
+## What happened
+
+<Figure src={timeline} alt="Timeline: a buggy update in July, 4 months of nothing, 14% of capacity offline on Nov 11, Teams traffic moved onto the email servers, the outage starting on Nov 12 at 16:20 UTC and ending on Nov 13 at 16:10." caption="All times in UTC." />
+
+Everything goes through "gateway" servers: every Outlook or Teams connection hits them first. At the worst moment, more than 80% of them in North America stopped answering. No email was lost, and it wasn't an attack.
+
+## Three normal things
+
+<Figure src={threeCauses} alt="Three overlapping circles: a bug from July, 14% of capacity offline, extra traffic from Teams. The outage is where all three meet." />
+
+None of them would have been enough on its own. Missing capacity happens all the time. Failovers happen all the time. The outage comes from the three meeting on the same day.
+
+## The bug: 50 people, one door
+
+It was a lock contention bug. Picture 50 people trying to go through the same door at the same time. Nobody does anything wrong, but everyone spends their time waiting.
+
+That's what the processes inside the servers were doing. CPU and memory got used up just by waiting, and the servers froze.
+
+Why did testing miss it for 4 months? **Microsoft's test labs used older machines with fewer CPU cores.** The bug is much worse on recent servers with lots of cores, the ones in production. More cores, more people at the door.
+
+## Why it kept spreading
+
+<Figure src={domino} alt="A loop: lock contention makes a server stop answering, its traffic goes to the next server which hits the same bug. A restarted server gets flooded by waiting traffic and falls again." />
+
+Two loops made it last:
+
+- **The domino.** A server falls, its traffic goes to the next one, which hits the same bug. In about 2 hours, the whole global fleet was down.
+- **The restart trap.** A server that came back got flooded by all the waiting traffic and fell again. This one has a name: a *thundering herd*.
+
+And rolling back didn't help, because the bug came from July, not from a recent change. It took about 15 hours to find the cause, and 15 more before the fix started rolling out, one server at a time.
+
+## The Postgres version
+
+Almost every piece of this story exists in Postgres:
+
+- **Lock contention.** Postgres has its own internal locks. When many connections need the same one, they queue up, and more cores and more connections can make it worse.
+- **The thundering herd is a connection storm.** When a database comes back, every app reconnects at once. Postgres runs one process per connection, so a few hundred at the same time can take it down again. That's a big reason to put a pooler like PgBouncer in front.
+- **Failing over onto a full server.** Same as promoting a replica that can't handle all the traffic of the primary.
+- **Testing on the wrong hardware.** My laptop benchmark says nothing about a 64-core server with real traffic.
+
+## What I keep from it
+
+1. Big outages rarely have one cause. It's several normal things on the same day.
+2. A bug can sleep for months. Rollback only protects you from recent changes.
+3. Bringing a server back isn't enough. You have to bring the traffic back slowly.
+
+Microsoft's full report is only in the Microsoft 365 admin center. I wrote this from the summary Charles Lamanna, an executive VP at Microsoft, shared on X, and from articles covering the preliminary and final reports. If I got something wrong, tell me.

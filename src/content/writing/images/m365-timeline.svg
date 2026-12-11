@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="640" height="470" fill="#172130"/>
+  <text x="32" y="44" font-size="22" fill="#dbe2eb" font-weight="bold">A bug that waited 4 months</text>
+  <line x1="170" y1="92" x2="170" y2="110" stroke="#8b98aa" stroke-width="2"/>
+  <line x1="170" y1="110" x2="170" y2="182" stroke="#8b98aa" stroke-width="2" stroke-dasharray="5 6"/>
+  <line x1="170" y1="182" x2="170" y2="312" stroke="#8b98aa" stroke-width="2"/>
+  <line x1="170" y1="312" x2="170" y2="432" stroke="#e0866b" stroke-width="6"/>
+  <circle cx="170" cy="92" r="7" fill="#86ade0"/>
+  <text x="148" y="98" font-size="17" fill="#8b98aa" text-anchor="end">July</text>
+  <text x="194" y="98" font-size="17" fill="#dbe2eb">A buggy update reaches the gateways</text>
+  <text x="194" y="152" font-size="16" fill="#8b98aa" font-style="italic">4 months, nothing happens</text>
+  <circle cx="170" cy="202" r="7" fill="#86ade0"/>
+  <text x="148" y="208" font-size="17" fill="#8b98aa" text-anchor="end">Nov 11</text>
+  <text x="194" y="208" font-size="17" fill="#dbe2eb">About 14% of capacity goes offline</text>
+  <circle cx="170" cy="257" r="7" fill="#86ade0"/>
+  <text x="148" y="263" font-size="17" fill="#8b98aa" text-anchor="end">Nov 12, 01:07</text>
+  <text x="194" y="263" font-size="17" fill="#dbe2eb">Teams traffic moves onto the email servers</text>
+  <circle cx="170" cy="312" r="9" fill="#e0866b"/>
+  <text x="148" y="318" font-size="17" fill="#8b98aa" text-anchor="end">Nov 12, 16:20</text>
+  <text x="194" y="318" font-size="17" fill="#e0866b" font-weight="bold">US peak hour: the bug wakes up</text>
+  <text x="194" y="377" font-size="16" fill="#8b98aa" font-style="italic">23 h 50 min of outage</text>
+  <circle cx="170" cy="432" r="7" fill="#86ade0"/>
+  <text x="148" y="438" font-size="17" fill="#8b98aa" text-anchor="end">Nov 13, 16:10</text>
+  <text x="194" y="438" font-size="17" fill="#dbe2eb">Everything is back</text>
+</svg>

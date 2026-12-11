@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 465" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8b98aa"/>
+    </marker>
+  </defs>
+  <rect width="640" height="465" fill="#172130"/>
+  <text x="32" y="44" font-size="22" fill="#dbe2eb" font-weight="bold">Why it kept spreading</text>
+  <g fill="none" stroke="#8b98aa" stroke-width="2" marker-end="url(#a)">
+    <path d="M425 135 L495 200"/>
+    <path d="M400 245 H245"/>
+    <path d="M145 200 L215 135"/>
+    <path d="M505 285 V355"/>
+    <path d="M610 400 H624 V109 H436"/>
+  </g>
+  <rect x="210" y="75" width="220" height="68" rx="8" fill="#e0866b" fill-opacity="0.15" stroke="#e0866b" stroke-width="2"/>
+  <text x="320" y="104" font-size="18" fill="#dbe2eb" font-weight="bold" text-anchor="middle">Lock contention</text>
+  <text x="320" y="128" font-size="15" fill="#dbe2eb" text-anchor="middle">CPU and memory used up</text>
+  <rect x="400" y="205" width="210" height="80" rx="8" fill="none" stroke="#8b98aa" stroke-width="2"/>
+  <text x="505" y="240" font-size="17" fill="#dbe2eb" text-anchor="middle">Server stops</text>
+  <text x="505" y="263" font-size="17" fill="#dbe2eb" text-anchor="middle">answering</text>
+  <rect x="30" y="205" width="215" height="80" rx="8" fill="none" stroke="#8b98aa" stroke-width="2"/>
+  <text x="137" y="240" font-size="17" fill="#dbe2eb" text-anchor="middle">Its traffic goes to</text>
+  <text x="137" y="263" font-size="17" fill="#dbe2eb" text-anchor="middle">the next server</text>
+  <rect x="400" y="360" width="210" height="80" rx="8" fill="none" stroke="#8b98aa" stroke-width="2"/>
+  <text x="505" y="395" font-size="17" fill="#dbe2eb" text-anchor="middle">Server restarts,</text>
+  <text x="505" y="418" font-size="17" fill="#dbe2eb" text-anchor="middle">waiting traffic floods it</text>
+  <text x="322" y="234" font-size="15" fill="#8b98aa" font-style="italic" text-anchor="middle">same bug there</text>
+</svg>
