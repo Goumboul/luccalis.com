@@ -8,9 +8,11 @@ import { SITE } from '../consts';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, image = '/og/default.png' } = Astro.props;
+const ogImageUrl = new URL(image, Astro.site).href;
 const pageTitle = title ? `${title} — ${SITE.short}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -38,7 +40,11 @@ const nav = [
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:creator" content="@LuccaLisciati" />
     <meta name="theme-color" content="#0f1621" />
     <script defer src="https://cloud.umami.is/script.js" data-website-id="94da4328-a625-4701-8b80-edac003db1b2"></script>

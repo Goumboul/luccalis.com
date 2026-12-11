@@ -14,7 +14,7 @@ const { title, description, date, updated, kind, tags } = post.data;
 const back = kind === 'note' ? { href: '/notes/', label: 'all notes' } : { href: '/deep-dives/', label: 'all deep dives' };
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={`/og/${post.id}.png`}>
   <article>
     <header>
       <h1>{title}</h1>
