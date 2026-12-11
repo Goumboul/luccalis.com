@@ -7,13 +7,14 @@ interface Props {
   alt: string;
   caption?: string;
   // default: column width. wide: slightly wider than the text. contain: capped height, centered.
-  variant?: 'default' | 'wide' | 'contain';
+  // diagram: like wide, and the image always fills the full width (for schemas and drawings).
+  variant?: 'default' | 'wide' | 'contain' | 'diagram';
 }
 
 const { src, alt, caption, variant = 'default' } = Astro.props;
 ---
 
-<figure class:list={['figure', variant]}>
+<figure class:list={['figure', variant, variant === 'diagram' && 'wide']}>
   <Image src={src} alt={alt} />
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -49,6 +50,11 @@ const { src, alt, caption, variant = 'default' } = Astro.props;
       left: 0;
       transform: none;
     }
+  }
+
+  .figure.diagram :global(img) {
+    width: 100%;
+    max-width: 100%;
   }
 
   .contain :global(img) {
