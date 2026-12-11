@@ -17,13 +17,13 @@ This is the first post of a series where I read post-mortems and explain them si
 
 ## What happened
 
-<Figure src={timeline} alt="Timeline: a buggy update in July, 4 months of nothing, 14% of capacity offline on Nov 11, Teams traffic moved onto the email servers, the outage starting on Nov 12 at 16:20 UTC and ending on Nov 13 at 16:10." caption="All times in UTC." />
+<Figure variant="wide" src={timeline} alt="Timeline: a buggy update in July, 4 months of nothing, 14% of capacity offline on Nov 11, Teams traffic moved onto the email servers, the outage starting on Nov 12 at 16:20 UTC and ending on Nov 13 at 16:10." caption="All times in UTC." />
 
 Everything goes through "gateway" servers: every Outlook or Teams connection hits them first. At the worst moment, more than 80% of them in North America stopped answering. No email was lost, and it wasn't an attack.
 
 ## Three normal things
 
-<Figure src={threeCauses} alt="Three overlapping circles: a bug from July, 14% of capacity offline, extra traffic from Teams. The outage is where all three meet." />
+<Figure variant="wide" src={threeCauses} alt="Three overlapping circles: a bug from July, 14% of capacity offline, extra traffic from Teams. The outage is where all three meet." />
 
 None of them would have been enough on its own. Missing capacity happens all the time. Failovers happen all the time. The outage comes from the three meeting on the same day.
 
@@ -37,7 +37,7 @@ Why did testing miss it for 4 months? **Microsoft's test labs used older machine
 
 ## Why it kept spreading
 
-<Figure src={domino} alt="A loop: lock contention makes a server stop answering, its traffic goes to the next server which hits the same bug. A restarted server gets flooded by waiting traffic and falls again." />
+<Figure variant="wide" src={domino} alt="A loop: lock contention makes a server stop answering, its traffic goes to the next server which hits the same bug. A restarted server gets flooded by waiting traffic and falls again." />
 
 Two loops made it last:
 
