@@ -4,7 +4,6 @@ description: What I learned writing a database from scratch, and what I want to 
 date: 2026-12-14
 kind: deep-dive
 tags: [databases, c, sqlite, b-tree]
-draft: true
 ---
 
 I use databases every day, but until now I had never looked at what happens under the SELECT. So I built a tiny one in C, from scratch.
